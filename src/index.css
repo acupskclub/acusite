@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-navy font-sans antialiased;
+}
+
+::selection {
+  @apply bg-ocean/20 text-navy;
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold transition shadow-card;
+  }
+  .btn-primary { @apply btn bg-ocean text-white hover:bg-ocean-600; }
+  .btn-gold    { @apply btn bg-gold text-navy hover:bg-gold-600; }
+  .btn-ember   { @apply btn bg-ember text-white hover:bg-ember-600; }
+  .btn-ghost   { @apply btn bg-white text-navy border border-slate-200 hover:bg-slate-50; }
+  .card        { @apply bg-white rounded-2xl shadow-card border border-slate-100; }
+  .section     { @apply py-16 sm:py-20; }
+  .eyebrow     { @apply text-xs uppercase tracking-[0.2em] font-bold text-ocean; }
+  .h1          { @apply text-4xl sm:text-5xl font-extrabold tracking-tight; }
+  .h2          { @apply text-3xl sm:text-4xl font-extrabold tracking-tight; }
+  .lead        { @apply text-lg text-slate-600; }
+}
+
+
