@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase, supabaseAdmin } from '../lib/supabase.js'
+import { supabase } from '../lib/supabase.js'
 import { ADMIN_EMAIL } from '../lib/env.js'
 import { MAGAZINES } from '../data/magazines.js'
 
@@ -49,13 +49,12 @@ export default function Admin() {
   async function loadMetrics() {
     setMetricsLoading(true)
     try {
-      const client = supabaseAdmin || supabase
       const [
         { data: reads, error: readErr },
         { data: likes, error: likeErr },
       ] = await Promise.all([
-        client.from('magazine_reads').select('magazine_id, session_id, read_at'),
-        client.from('page_likes').select('magazine_id, page_number, user_fingerprint'),
+        supabase.from('magazine_reads').select('magazine_id, session_id, read_at'),
+        supabase.from('page_likes').select('magazine_id, page_number, user_fingerprint'),
       ])
       if (readErr) throw readErr
       if (likeErr) throw likeErr

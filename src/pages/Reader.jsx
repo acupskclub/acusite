@@ -55,19 +55,26 @@ export default function Reader() {
   const totalPages = pages.length
 
   const recalc = useCallback(() => {
-    if (!wrapRef.current) return
-    const availW = wrapRef.current.clientWidth - 16
+    const isMobile = window.innerWidth < 768
+    const availW = Math.max(300, window.innerWidth - 64)
     const availH = window.innerHeight - 280
-    // landscape modunda ikili spread -> her sayfanin genisligi
-    let pageW = Math.floor((availW - 24) / 2)
-    if (pageW < 240) pageW = 240
-    if (pageW > 520) pageW = 520
+    
+    let pageW
+    if (isMobile) {
+      pageW = availW
+      if (pageW > 520) pageW = 520
+    } else {
+      pageW = Math.floor((availW - 24) / 2)
+      if (pageW < 240) pageW = 240
+      if (pageW > 520) pageW = 520
+    }
+
     let pageH = Math.floor(pageW / PAGE_RATIO)
     if (pageH > availH) {
       pageH = Math.max(360, availH)
       pageW = Math.floor(pageH * PAGE_RATIO)
     }
-    setDims({ w: pageW, h: pageH })
+    setDims({ w: pageW, h: pageH, isMobile })
   }, [])
 
   useEffect(() => {
@@ -187,7 +194,7 @@ export default function Reader() {
                 maxShadowOpacity={0.5}
                 showCover={true}
                 flippingTime={650}
-                usePortrait={false}
+                usePortrait={!!dims.isMobile}
                 startPage={0}
                 drawShadow
                 useMouseEvents
